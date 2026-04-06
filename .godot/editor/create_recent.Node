@@ -1,0 +1,14 @@
+Timer
+CollisionShape2D
+StaticBody2D
+Sprite2D
+Area2D
+TextureRect
+Button
+Label
+VBoxContainer
+CenterContainer
+Control
+Panel
+CanvasLayer
+AnimatedSprite2D

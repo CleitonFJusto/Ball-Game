@@ -1,0 +1,251 @@
+[gd_scene format=3 uid="uid://cp5mw8mk6ahaq"]
+
+[ext_resource type="Script" uid="uid://cwhynfj3cxrhg" path="res://ball.gd" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://cg418mpquegyq" path="res://game.gd" id="1_ryrav"]
+[ext_resource type="Texture2D" uid="uid://cxjiiy677wi34" path="res://sprites/ball.png" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://dcq8o1g6mcx4t" path="res://sprites/floor.png" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://y1vkgm6eblrx" path="res://star.tscn" id="6_rvswv"]
+[ext_resource type="PackedScene" uid="uid://caput0i7okht" path="res://bomb.tscn" id="7_boyg6"]
+[ext_resource type="Texture2D" uid="uid://cqgtn4rtjnkgv" path="res://canvas/game_over_screen.png" id="9_vef74"]
+[ext_resource type="Texture2D" uid="uid://pg3quuuon3yi" path="res://canvas/restart_button.png" id="10_hve3p"]
+[ext_resource type="Script" uid="uid://bte1b33jll8bn" path="res://heavy.gd" id="11_iotsf"]
+[ext_resource type="Texture2D" uid="uid://qnf6xsevxyht" path="res://sprites/heavy.png" id="12_lc2xo"]
+[ext_resource type="Script" uid="uid://v0gw7u6mr4jn" path="res://ember.gd" id="13_e36ub"]
+[ext_resource type="Texture2D" uid="uid://dmcrm8v4mhrax" path="res://sprites/ember.png" id="13_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://dot2df828ormj" path="res://sprites/ice.png" id="14_80cx4"]
+[ext_resource type="Script" uid="uid://cx0lpse16urwp" path="res://ice.gd" id="14_e8heu"]
+[ext_resource type="Texture2D" uid="uid://b0j8204w85otb" path="res://sprites/light.png" id="15_e8heu"]
+[ext_resource type="Script" uid="uid://dp7lx6bnbwia0" path="res://light.gd" id="16_boyg6"]
+[ext_resource type="Texture2D" uid="uid://b4s1dyhplvfiw" path="res://sprites/power.png" id="16_rvswv"]
+[ext_resource type="Script" uid="uid://dum061gqedu8h" path="res://power.gd" id="19_hb5m1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fc0e3"]
+radius = 63.15061
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jktm"]
+size = Vector2(1231.5, 115.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80cx4"]
+size = Vector2(136.5, 751)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e36ub"]
+size = Vector2(1201, 65)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mfdv2"]
+texture = ExtResource("10_hve3p")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hve3p"]
+texture = ExtResource("10_hve3p")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_215e1"]
+radius = 235.29419
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7sc4i"]
+radius = 20.024984
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_boyg6"]
+radius = 21.023796
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e36ub"]
+radius = 16.124516
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hb5m1"]
+radius = 25.019993
+
+[node name="Game" type="Node2D" unique_id=1995502021]
+script = ExtResource("1_ryrav")
+star_scene = ExtResource("6_rvswv")
+bomb_scene = ExtResource("7_boyg6")
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=1822478534]
+position = Vector2(592, 234)
+script = ExtResource("1_e2o6t")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball" unique_id=2056916535]
+z_index = 2
+position = Vector2(-14.000002, -166)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_e2o6t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1934002613]
+position = Vector2(-13, -166)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_fc0e3")
+debug_color = Color(0.8088083, 0.40621147, 0.21446604, 0.41960785)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1572618990]
+position = Vector2(400, 560)
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=2027265510]
+position = Vector2(205.99997, 55.999992)
+scale = Vector2(0.95442706, 0.92626953)
+texture = ExtResource("3_feb5d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=2046615173]
+position = Vector2(203, 16.875)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_7jktm")
+debug_color = Color(0, 0.64722013, 0.22515705, 0.41960785)
+
+[node name="Right" type="StaticBody2D" parent="Floor" unique_id=1332786365]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/Right" unique_id=1448008499]
+position = Vector2(868, -314)
+shape = SubResource("RectangleShape2D_80cx4")
+debug_color = Color(1.3957917e-06, 0.6468801, 0.23376289, 0.41960785)
+
+[node name="Left" type="StaticBody2D" parent="Floor/Right" unique_id=278426862]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/Right/Left" unique_id=598788919]
+position = Vector2(-469, -314)
+shape = SubResource("RectangleShape2D_80cx4")
+debug_color = Color(1.3957917e-06, 0.6468801, 0.23376289, 0.41960785)
+
+[node name="Teto" type="StaticBody2D" parent="Floor" unique_id=1534176922]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/Teto" unique_id=1178781629]
+position = Vector2(200.5, -652.5)
+shape = SubResource("RectangleShape2D_e36ub")
+debug_color = Color(0.007294071, 0.27922735, 0.5168312, 0.41960785)
+
+[node name="Star" parent="." unique_id=1258995511 instance=ExtResource("6_rvswv")]
+
+[node name="Score" type="Label" parent="." unique_id=999431205]
+custom_minimum_size = Vector2(1, 1)
+offset_left = 1000.0
+offset_top = 12.0
+offset_right = 1184.0
+offset_bottom = 67.0
+theme_override_font_sizes/font_size = 40
+text = "Score: 0"
+horizontal_alignment = 2
+
+[node name="Bomb" parent="." unique_id=1016713465 instance=ExtResource("7_boyg6")]
+position = Vector2(0, -1)
+
+[node name="GameOverUI" type="CanvasLayer" parent="." unique_id=767946748]
+visible = false
+follow_viewport_scale = 1000.0
+
+[node name="Control" type="Control" parent="GameOverUI" unique_id=2039605543]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="GameOverUI/Control" unique_id=651737728]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="GameOverUI/Control/CenterContainer" unique_id=2124812976]
+custom_minimum_size = Vector2(1200, 650)
+layout_mode = 2
+texture = ExtResource("9_vef74")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverUI/Control/CenterContainer/TextureRect" unique_id=297850548]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -104.0
+offset_right = 125.0
+offset_bottom = 138.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="GameOverText" type="Label" parent="GameOverUI/Control/CenterContainer/TextureRect/VBoxContainer" unique_id=547156321]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Score: 0"
+
+[node name="Restart" type="Button" parent="GameOverUI/Control/CenterContainer/TextureRect/VBoxContainer" unique_id=595948424]
+process_mode = 3
+custom_minimum_size = Vector2(250, 150)
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxTexture_mfdv2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hve3p")
+
+[node name="Heavy" type="Area2D" parent="." unique_id=1528557209]
+script = ExtResource("11_iotsf")
+
+[node name="Sprite2D" type="Sprite2D" parent="Heavy" unique_id=1044423750]
+position = Vector2(67.99997, 25)
+scale = Vector2(0.066, 0.066)
+texture = ExtResource("12_lc2xo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Heavy" unique_id=917416233]
+position = Vector2(68.00006, 26.000015)
+scale = Vector2(0.085, 0.085)
+shape = SubResource("CircleShape2D_215e1")
+debug_color = Color(0, 0, 0, 0.41960785)
+
+[node name="Ember" type="Area2D" parent="." unique_id=932031906]
+script = ExtResource("13_e36ub")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ember" unique_id=665984468]
+position = Vector2(23.000015, 58.999996)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("13_lc2xo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ember" unique_id=888512769]
+position = Vector2(20, 63)
+shape = SubResource("CircleShape2D_7sc4i")
+debug_color = Color(0.95014447, 0.21787888, 0.14966655, 0.41960785)
+
+[node name="Ice" type="Area2D" parent="." unique_id=1924785480]
+script = ExtResource("14_e8heu")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ice" unique_id=65617453]
+position = Vector2(61.000008, 51)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("14_80cx4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ice" unique_id=367838050]
+position = Vector2(58, 56)
+shape = SubResource("CircleShape2D_boyg6")
+debug_color = Color(4.3317677e-06, 0.5714077, 0.80100065, 0.41960785)
+
+[node name="Light" type="Area2D" parent="." unique_id=1150304268]
+script = ExtResource("16_boyg6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Light" unique_id=1694062419]
+position = Vector2(26.999985, 29)
+scale = Vector2(0.045, 0.045)
+texture = ExtResource("15_e8heu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Light" unique_id=1944052436]
+position = Vector2(25, 31)
+shape = SubResource("CircleShape2D_e36ub")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[node name="Power" type="Area2D" parent="." unique_id=1415889618]
+script = ExtResource("19_hb5m1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Power" unique_id=160906851]
+position = Vector2(105, 31.000008)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("16_rvswv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Power" unique_id=894020536]
+position = Vector2(104, 31)
+shape = SubResource("CircleShape2D_hb5m1")
+debug_color = Color(0.7330387, 0.46996003, 0.106533386, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=837688354]
+wait_time = 60.0
+autostart = true
+
+[connection signal="pressed" from="GameOverUI/Control/CenterContainer/TextureRect/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="body_entered" from="Heavy" to="Heavy" method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

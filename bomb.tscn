@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://caput0i7okht"]
+
+[ext_resource type="Script" uid="uid://b3lvjs0ajpaqv" path="res://bomb.gd" id="1_4fn8o"]
+[ext_resource type="Texture2D" uid="uid://w8oikmudhymc" path="res://sprites/bomb.png" id="2_nfxiy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hve3p"]
+radius = 25.019993
+
+[node name="Bomb" type="Area2D" unique_id=1016713465]
+script = ExtResource("1_4fn8o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1636770022]
+position = Vector2(38.00006, 23.000015)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nfxiy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2102976573]
+position = Vector2(35, 32)
+shape = SubResource("CircleShape2D_hve3p")
+debug_color = Color(0.5137956, 0.11144728, 0.0033232358, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

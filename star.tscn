@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://y1vkgm6eblrx"]
+
+[ext_resource type="Script" uid="uid://rlphpv7wm52r" path="res://star.gd" id="1_e2x7v"]
+[ext_resource type="Texture2D" uid="uid://cmcq08u0e7fkp" path="res://sprites/star.png" id="2_c2gop"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eow3j"]
+radius = 20.024984
+
+[node name="Star" type="Area2D" unique_id=1258995511]
+script = ExtResource("1_e2x7v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1965380994]
+position = Vector2(14.000002, 28.000004)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_c2gop")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=291804393]
+position = Vector2(15, 28)
+shape = SubResource("CircleShape2D_eow3j")
+debug_color = Color(0.5763058, 0.5539114, 7.70092e-07, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
